@@ -1,0 +1,161 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Page */
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container */
+#app {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* Canvas */
+canvas {
+  border: 2px solid #334155;
+  border-radius: 8px;
+  background: black;
+}
+
+/* Control panel */
+.controls {
+  background: #1e293b;
+  padding: 16px;
+  border-radius: 10px;
+  width: 260px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Title */
+.controls h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: #38bdf8;
+}
+
+/* Each control */
+.control-group {
+  margin-bottom: 14px;
+}
+
+/* Labels */
+label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #cbd5f5;
+}
+
+/* Sliders */
+input[type="range"] {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+
+/* Dropdown */
+select {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+  background: #0f172a;
+  color: #e2e8f0;
+  margin-top: 8px;
+}
+
+/* Small footer hint */
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Seed row layout */
+.seed-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Number input */
+input[type="number"] {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background: #0f172a;
+  color: #e2e8f0;
+  outline: none;
+}
+
+/* Button */
+button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #38bdf8;
+  color: #0f172a;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+/* Hover effect */
+button:hover {
+  background: #0ea5e9;
+}
+
+/* Click feedback */
+button:active {
+  transform: scale(0.95);
+}
+
+
+/*
+  const deepWater = [0, 0, 150];
+  const shallowWater = [0, 120, 200];
+  const sand = [240, 230, 140];
+  const grass = [50, 160, 60];
+  const rock = [120, 120, 120];
+  const snow = [255, 255, 255];
+
+
+  const Terrain = {
+  water: {
+    1: [30, 176, 251],
+    2: [40, 255, 255],
+  },
+  sand: {
+    1: [215, 192, 158],
+    2: [255, 246, 193],
+  },
+  grass: {
+    1: [2, 166, 155],
+    2: [118, 239, 124],
+  },
+  trees: {
+    1: [22, 181, 141],
+    2: [10, 145, 113],
+  },
+};
+*/
+/* 
+#test {
+  width: 100px;
+  height: 100px;
+  background-color: rgb(46, 120, 70);
+} */

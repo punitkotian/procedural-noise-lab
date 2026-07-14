@@ -1,0 +1,498 @@
+:root {
+    /* ===== COLORS ===== */
+    --bg-main: #0f0f11;
+    --bg-panel: #18181b;
+    --bg-input: #27272a;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --hover-bg: rgba(255, 255, 255, 0.02);
+    --active-bg: rgba(59, 130, 246, 0.1);
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-disabled: #555;
+    --border: #3f3f46;
+    --border-light: rgba(255, 255, 255, 0.03);
+
+    /* ===== FONT SIZES ===== */
+    --font-small: 10px;
+    --font-base: 11px;
+    --font-large: 12px;
+
+    /* ===== SIZING ===== */
+    --row-height: 34px;
+    --input-height: 24px;
+    --panel-width: 280px;
+}
+
+.gui-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.gui-container {
+    font-family: 'Inter', sans-serif;
+}
+
+.gui-container :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.gui-container :focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ===== PANEL ===== */
+.gui-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: var(--panel-width);
+    z-index: 9999;
+    user-select: none;
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+}
+
+/* ===== MAIN HEADER ===== */
+.gui-main-header {
+    background: #000;
+    color: var(--text-primary);
+    font-size: var(--font-small);
+    font-weight: 900;
+    padding: 8px 12px;
+    cursor: move;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--accent);
+    gap: 10px;
+}
+
+.header-left {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main-arrow {
+    font-size: 8px;
+    transition: transform 0.2s;
+    color: var(--text-secondary);
+}
+
+.gui-reset-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0px 6px;
+    height: 20px;
+    line-height: 1;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gui-reset-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent-hover);
+}
+
+
+.is-minimized .main-arrow {
+    transform: rotate(-90deg);
+}
+
+.gui-content-wrapper {
+    /* Set a maximum height so it doesn't go off-screen */
+    max-height: calc(90vh - 50px);
+    /* Enable vertical scrolling, hide horizontal */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Prevent the background page from scrolling when you reach the end of the GUI */
+    overscroll-behavior: contain;
+}
+
+/* Chrome, Safari, and Edge */
+.gui-content-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+.gui-content-wrapper::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    /* Match your GUI background */
+}
+
+.gui-content-wrapper::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+
+.gui-content-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #666;
+    /* Brighten on hover */
+}
+
+/* Firefox Support */
+.gui-content-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #444 #1a1a1a;
+}
+
+.gui-content-wrapper.is-hidden {
+    display: none;
+}
+
+/* ===== FOLDERS ===== */
+.gui-folder {
+    border-bottom: 1px solid var(--border);
+}
+
+.gui-folder-header {
+    padding: 8px 12px;
+    background: #202023;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-base);
+    font-weight: 700;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.gui-folder-header:hover {
+    color: var(--accent-hover);
+}
+
+.gui-folder.is-hidden {
+  display: none;
+}
+
+.folder-actions {
+  display: flex;
+
+  align-items: center;
+}
+
+
+.folder-arrow {
+    font-size: 8px;
+    transition: transform 0.2s;
+}
+
+.gui-folder.is-closed .folder-arrow {
+    transform: rotate(-90deg);
+}
+
+.gui-folder.is-closed .gui-folder-content {
+    display: none;
+}
+
+/* ===== ROWS ===== */
+.gui-row {
+    display: flex;
+    align-items: center;
+    height: var(--row-height);
+    padding: 0 12px;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.gui-row:hover {
+    background: var(--hover-bg);
+}
+
+.gui-row:active {
+    background: var(--active-bg);
+}
+
+.gui-label {
+    flex: 0 0 40%;
+    font-size: var(--font-base);
+    color: var(--text-secondary);
+}
+
+/* ===== INPUT WRAPPER ===== */
+.gui-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--input-height);
+}
+
+/* ===== INPUTS ===== */
+
+
+/* Base style for all inputs in the GUI */
+.gui-container input {
+    cursor: pointer;
+    appearance: none;
+    /* remove default styles */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: var(--bg-input);
+    border: 1px solid transparent;
+    color: var(--accent);
+    font-size: var(--font-base);
+    padding: 0 4px;
+    border-radius: 2px;
+    box-sizing: border-box;
+}
+
+.gui-container input[type=number]::-webkit-inner-spin-button,
+.gui-container input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.gui-container input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.gui-container input[type="number"] {
+    width: 45px;
+    height: 100%;
+    background: var(--bg-input);
+    border: 1px solid transparent;
+    color: var(--accent);
+    font-size: var(--font-base);
+    padding: 0 4px;
+    border-radius: 2px;
+}
+
+/* Specific overrides per type */
+.gui-container input[type="range"] {
+    flex: 1;
+    width: 0;
+    accent-color: var(--accent);
+    cursor: ew-resize;
+    /* optional override */
+}
+
+.gui-container input[type="color"] {
+    background: none;
+    border: none;
+    width: 100%;
+    height: 100%;
+}
+
+.gui-container input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    position: relative;
+    vertical-align: middle;
+}
+
+.gui-container input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+
+
+.gui-color-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.gui-color-input::-webkit-color-swatch {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== SELECT ===== */
+.gui-select {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-input);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.gui-select-trigger {
+    padding: 0 8px;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-base);
+    color: var(--text-primary);
+}
+
+.sel-arrow {
+    font-size: 8px;
+    transition: transform 0.2s;
+    color: var(--text-secondary);
+}
+
+.gui-select.is-open .sel-arrow {
+    transform: rotate(180deg);
+}
+
+.gui-select-menu {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background: #1f1f23;
+    border: 1px solid var(--border);
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.gui-select.is-open .gui-select-menu {
+    display: block;
+}
+
+.gui-option {
+    padding: 8px 10px;
+    font-size: var(--font-base);
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+}
+
+.gui-option:hover {
+    background: var(--accent-hover);
+    color: #fff !important;
+}
+
+.gui-option.is-active {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* ===== MONITOR / TEXT ===== */
+.gui-value-text,
+.gui-hex-label {
+    font-family: monospace;
+    font-size: var(--font-base);
+    color: var(--text-secondary);
+}
+
+.gui-hex-label {
+    min-width: 55px;
+    text-align: right;
+}
+
+/* ===== CHECKBOX ===== */
+.gui-checkbox {
+    width: 14px;
+    height: 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.gui-checkbox::after {
+    content: "✓";
+    font-size: 10px;
+    color: #fff;
+    display: none;
+}
+
+.gui-checkbox.is-checked {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.gui-checkbox.is-checked::after {
+    display: block;
+}
+
+/* ===== MODAL / DIALOG ===== */
+.gui-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+    /* Higher than the panel */
+    backdrop-filter: blur(2px);
+    font-family: 'Inter', sans-serif;
+}
+
+.gui-modal {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    color: var(--text-primary);
+    min-width: 280px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.gui-modal-msg {
+    font-size: var(--font-large);
+    margin-bottom: 20px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.gui-modal-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.gui-modal-btn {
+    flex: 1;
+    height: 30px;
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: var(--font-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+}
+
+.gui-modal-btn:hover {
+    background: var(--hover-bg);
+    border-color: var(--text-secondary);
+}
+
+.gui-modal-btn.confirm {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.gui-modal-btn.confirm:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
